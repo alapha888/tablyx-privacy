@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy a web table into Excel without it collapsing into one column</title>
+<meta name="description" content="Three no-install ways to paste a web table into Excel with columns intact and keep long IDs as text, plus a free browser extension that does it in one click.">
+<style>
+body{max-width:720px;margin:36px auto;padding:0 20px;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2328}
+h1{font-size:28px;line-height:1.25}h2{font-size:19px;margin-top:32px}
+a{color:#0969da}code{background:#f6f8fa;padding:1px 4px;border-radius:4px}
+.practice{border:1px solid #d0d7de;border-radius:8px;padding:8px 16px;background:#f6f8fa}
+table{border-collapse:collapse;margin:8px 0;background:#fff}td,th{border:1px solid #d0d7de;padding:5px 10px;text-align:left}th{background:#eef2f6}
+img.shot{width:100%;height:auto;border:1px solid #d0d7de;border-radius:8px;margin:12px 0}
+.muted{color:#57606a}
+</style>
+</head>
+<body>
+<h1>Copy a web table into Excel without it collapsing into one column</h1>
+<p>You copy a table from a web page, paste it into Excel, and every row lands in a single column. Or you export a CSV and the order numbers show up as <code>1.23E+17</code>. Both happen because the clipboard and CSV don't carry the table's structure, or the "this is text" hint that Excel needs.</p>
+<p>Here are the fixes, from no-install to one-click.</p>
+
+<h2>1. Paste, then Text to Columns</h2>
+<p>In Excel: <strong>Data → Text to Columns → Delimited → Tab</strong>. This works when the paste used tabs between cells. If the page's table used spaces or line breaks inside cells, the split goes wrong.</p>
+
+<h2>2. Use "Get Data from Web" (desktop Excel)</h2>
+<p><strong>Data → From Web</strong>, paste the page URL, and pick the table from the navigator. Power Query keeps columns separate. Downsides: it needs desktop Excel, some sites block it, and long numeric IDs can still be converted to numbers.</p>
+
+<h2>3. Force long IDs to stay text</h2>
+<p>For CSV, open it with <strong>Data → From Text/CSV</strong> and set the ID column's type to <strong>Text</strong> before loading. If you double-click the CSV file instead, Excel guesses the type and turns 18-digit IDs into scientific notation.</p>
+
+<h2>4. A small extension that keeps the columns</h2>
+<p>I built a free extension, Tablyx, for this. Click its icon on a page with tables:</p>
+<ul>
+<li>every table on the page gets a number badge and a preview in the popup;</li>
+<li><strong>Copy for Excel/Sheets</strong> puts tab-separated cells on the clipboard, so pasting keeps the columns;</li>
+<li><strong>Download CSV</strong> writes UTF-8 with a BOM and can protect long IDs so Excel doesn't rewrite them;</li>
+<li>merged cells (rowspan/colspan) are expanded.</li>
+</ul>
+<img class="shot" src="screenshot-en.png" width="1280" height="800" alt="Tablyx popup showing two tables found on a page, with Copy for Excel/Sheets and Download CSV buttons">
+<p>It runs locally in the browser. Nothing is uploaded, and there's no account.</p>
+
+<div class="practice">
+<p><strong>Practice table</strong> (made-up data). Try copying it into Excel with and without the extension.</p>
+<table>
+<tr><th rowspan="2">Region</th><th rowspan="2">Store</th><th colspan="2">Sales</th><th rowspan="2">Order no.</th></tr>
+<tr><th>Sep</th><th>Oct</th></tr>
+<tr><td rowspan="2">East</td><td>Harbor</td><td>$128,400</td><td>$136,920</td><td>202610310000918273</td></tr>
+<tr><td>Lakeside</td><td>$98,150</td><td>$91,300</td><td>202610120000556120</td></tr>
+<tr><td>West</td><td>Hilltop</td><td>$117,640</td><td>$120,010</td><td>202610080000774415</td></tr>
+</table>
+</div>
+
+<p>Free on Microsoft Edge Add-ons and Firefox Add-ons (developer: alapha888):</p>
+<ul>
+<li><a href="https://microsoftedge.microsoft.com/addons/detail/jajllpcjebhhcbadhfgecoodngbjjlbn" rel="noopener">Microsoft Edge Add-ons</a></li>
+<li><a href="https://addons.mozilla.org/en-US/firefox/addon/%E8%A1%A8%E6%A0%BC%E9%80%9F%E5%8F%96-tablyx-%E7%BD%91%E9%A1%B5%E8%A1%A8%E6%A0%BC%E4%B8%80%E9%94%AE%E5%AF%BC%E5%87%BA-excel-csv/" rel="noopener">Firefox Add-ons</a></li>
+</ul>
+<p>The free version handles up to 200 rows per table. The optional Pro unlock ($7.99, one-time lifetime license) adds unlimited rows, real <code>.xlsx</code> export, all tables on a page into one workbook, and a multi-page collector that skips repeated headers.</p>
+<p><a href="buy.html">Tablyx Pro: what's included and how to activate</a> · <a href="https://alapha888.gumroad.com/l/tablyx-pro" rel="noopener">Buy Tablyx Pro on Gumroad</a></p>
+<p>There is no Chrome Web Store listing yet.</p>
+<p class="muted"><em>Disclosure: I am the developer of Tablyx.</em></p>
+</body>
+</html>
